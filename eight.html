@@ -1,0 +1,72 @@
+// write a playwrite script to handel login with captcha.assume the captcha has a simple numerical
+
+// challenegs(e.g."what is 5+3?") the script should 
+// 1.navigate to the login page
+// 2.enter username and password
+// 3.solve the captcha dynamically 
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playwright Login Test</title>
+</head>
+<body>
+
+    <h2>Login Page</h2>
+
+    <form id="loginForm">
+
+        <label>Username:</label>
+        <input type="text" id="username"><br><br>
+
+        <label>Password:</label>
+        <input type="password" id="password"><br><br>
+
+        <label id="captchaQuestion">What is 5 + 3?</label>
+        <input type="number" id="captchaAnswer"><br><br>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <h3 id="message"></h3>
+
+    <script>
+        const num1 = 5;
+        const num2 = 3;
+
+        document.getElementById("captchaQuestion").innerText =
+            `What is ${num1} + ${num2}?`;
+
+        document.getElementById("loginForm")
+            .addEventListener("submit", function(e) {
+
+                e.preventDefault();
+
+                const username =
+                    document.getElementById("username").value;
+
+                const password =
+                    document.getElementById("password").value;
+
+                const answer =
+                    document.getElementById("captchaAnswer").value;
+
+                if (
+                    username === "khushi" &&
+                    password === "password" &&
+                    Number(answer) === num1 + num2
+                ) {
+                    document.getElementById("message").innerText =
+                        "Login Successful!";
+                } else {
+                    document.getElementById("message").innerText =
+                        "Login Failed!";
+                }
+            });
+    </script>
+
+</body>
+</html>
